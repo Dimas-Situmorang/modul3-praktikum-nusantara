@@ -1,28 +1,19 @@
 # Modul 3 Praktikum - Nusantara Cerdas Mobile
 
-Repositori: https://github.com/Dimas-Situmorang/modul3-praktikum-nusantara
-
-Laporan PDF: [output/pdf/Modul3_Praktikum_707012400086_Dimas_Setiawan_Situmorang.pdf](output/pdf/Modul3_Praktikum_707012400086_Dimas_Setiawan_Situmorang.pdf)
+Aplikasi Flutter untuk soal praktikum Modul 3 PPBL.
 
 ## Fitur
 
-- Provider menyimpan layanan favorit dan daftar pengajuan lintas halaman.
-- setState menampilkan proses pengajuan; badge Warga mengikuti jumlah pengajuan.
-- Consumer, context.watch, context.read, dan context.select dipakai sesuai kebutuhan layar.
+- Provider menyimpan favorit serta pengajuan.
+- Badge dan halaman Warga memperlihatkan state bersama; setState menampilkan status proses.
 
-## Menjalankan aplikasi
+## Menjalankan
 
-```sh
 flutter pub get
 flutter run -d emulator-5554
-```
 
-## Dokumentasi
+## Pengumpulan
 
-Tangkapan layar emulator tersedia di [`docs/screenshots/`](docs/screenshots/).
+[Laporan PDF Modul 3 (praktikum + tugas akhir)](https://github.com/Dimas-Situmorang/modul3-praktikum-nusantara/blob/main/output/pdf/Modul3_707012400086_Dimas_Setiawan_Situmorang.pdf)
 
-## Identitas
-
-Dimas Setiawan Situmorang - 707012400086  
-PPBL - SIKC 48-03 - Telkom University  
-Tahun akademik 2026-2027
+Repo Soal Tugas Akhir IKAPI Jabar: https://github.com/Dimas-Situmorang/modul3-tubes-ikapi-jabar
