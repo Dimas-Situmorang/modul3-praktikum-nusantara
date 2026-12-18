@@ -18,4 +18,12 @@ class PengajuanModel extends ChangeNotifier {
     _daftar.add(nama);
     notifyListeners();
   }
+
+  int kirimSemua() {
+    final jumlah = _daftar.length;
+    if (jumlah == 0) return 0;
+    _daftar.clear();
+    notifyListeners();
+    return jumlah;
+  }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/state_model.dart';
@@ -91,7 +91,7 @@ class LayananPage extends StatelessWidget {
               return ListView.separated(
                 padding: const EdgeInsets.all(16),
                 itemCount: data.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 8),
+                separatorBuilder: (_, _) => const SizedBox(height: 8),
                 itemBuilder: (context, index) {
                   final item = data[index];
                   final favorite = context.watch<FavoritModel>().isFavorit(
@@ -189,7 +189,7 @@ class WargaPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Keranjang pengajuan (' + model.totalPengajuan.toString() + ')',
+              'Keranjang pengajuan (${model.totalPengajuan})',
               style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
             ),
             ...model.daftar.map(
@@ -199,6 +199,23 @@ class WargaPage extends StatelessWidget {
                   title: Text(name),
                 ),
               ),
+            ),
+            const SizedBox(height: 8),
+            FilledButton.icon(
+              onPressed: model.daftar.isEmpty
+                  ? null
+                  : () {
+                      final jumlah = context.read<PengajuanModel>().kirimSemua();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            '$jumlah pengajuan berhasil dikirim bersamaan.',
+                          ),
+                        ),
+                      );
+                    },
+              icon: const Icon(Icons.send),
+              label: const Text('Kirim semua pengajuan'),
             ),
           ],
         ),
@@ -229,7 +246,7 @@ class _DetailLayananPageState extends State<DetailLayananPage> {
     context.read<PengajuanModel>().tambah(widget.layanan.nama);
     Navigator.pop(
       context,
-      'Permohonan ' + widget.layanan.nama + ' telah diajukan.',
+      'Permohonan ${widget.layanan.nama} telah diajukan.',
     );
   }
 
@@ -380,7 +397,7 @@ class HalamanTidakDikenal extends StatelessWidget {
         children: [
           const Icon(Icons.route_outlined, size: 46),
           const SizedBox(height: 10),
-          Text('Route ' + route + ' belum terdaftar'),
+          Text('Route $route belum terdaftar'),
           const SizedBox(height: 12),
           FilledButton(
             onPressed: () => Navigator.pushNamedAndRemoveUntil(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/state_model.dart';
@@ -112,7 +112,7 @@ class _KerangkaNavigasiState extends State<KerangkaNavigasi> {
                   selectedIndex: _index,
                   onDestinationSelected: _pilihTujuan,
                   labelType: NavigationRailLabelType.all,
-                  destinations: const [
+                  destinations: [
                     NavigationRailDestination(
                       icon: Icon(Icons.home_outlined),
                       selectedIcon: Icon(Icons.home),
@@ -124,9 +124,21 @@ class _KerangkaNavigasiState extends State<KerangkaNavigasi> {
                       label: Text('Layanan'),
                     ),
                     NavigationRailDestination(
-                      icon: Icon(Icons.people_outline),
-                      selectedIcon: Icon(Icons.people),
-                      label: Text('Warga'),
+                      icon: Consumer<PengajuanModel>(
+                        builder: (context, model, _) => Badge(
+                          isLabelVisible: model.totalPengajuan > 0,
+                          label: Text(model.totalPengajuan.toString()),
+                          child: const Icon(Icons.people_outline),
+                        ),
+                      ),
+                      selectedIcon: Consumer<PengajuanModel>(
+                        builder: (context, model, _) => Badge(
+                          isLabelVisible: model.totalPengajuan > 0,
+                          label: Text(model.totalPengajuan.toString()),
+                          child: const Icon(Icons.people),
+                        ),
+                      ),
+                      label: const Text('Warga'),
                     ),
                   ],
                 ),
